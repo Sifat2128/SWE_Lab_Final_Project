@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CampusFix</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=5">
+</head>
+<body>
+
+<section id="auth" class="hide">
+  <div class="hero">
+    <h1>Spot it.<br>Report it.<br><span>Fixed fast.</span></h1>
+    <p>One place for every broken light, slow Wi-Fi and leaking tap on campus. Vote, track and get it resolved.</p>
+    <div class="track"><span>Open</span><span>In progress</span><span>Resolved</span><span>Closed</span></div>
+    <div class="mock">
+      <div class="mc" style="--c:var(--urgent)"><div><i></i>Projector flickering in Room 204</div><small>Urgent · 14 students agree</small></div>
+      <div class="mc" style="--c:var(--medium)"><div><i></i>Hostel Wi-Fi drops every evening</div><small>In progress · assigned to Rafi</small></div>
+      <div class="mc" style="--c:#2fd18a"><div><i></i>Water cooler fixed near library</div><small>Resolved just now</small></div>
+    </div>
+  </div>
+  <div class="formwrap"><div class="panel">
+    <div class="tabs"><button id="tLogin" class="on">Log in</button><button id="tReg">Create account</button></div>
+    <form id="fLogin">
+      <label>Email</label><input name="email" type="email" required autocomplete="username">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin:14px 0 5px">
+        <label style="margin:0">Password</label>
+        <button type="button" id="btnForgot" style="background:none;border:none;color:var(--acc2);font-size:12.5px;font-weight:700;cursor:pointer;padding:0">Forgot password?</button>
+      </div>
+      <input name="password" type="password" required minlength="6" autocomplete="current-password">
+      <label>I am a</label><select name="role"><option>student</option><option>staff</option><option>faculty</option><option>admin</option></select>
+      <div class="row"><button class="btn p" style="flex:1">Log in</button></div>
+    </form>
+    <form id="fReg" class="hide">
+      <label>Full name</label><input name="name" required>
+      <label>Email</label><input name="email" type="email" required>
+      <label>Password (6-72 characters)</label><input name="password" type="password" required minlength="6" maxlength="72">
+      <label>Role</label><select name="role"><option>student</option><option>staff</option><option>faculty</option><option>admin</option></select>
+      <div class="row"><button class="btn p" style="flex:1">Create account</button></div>
+    </form>
+  </div></div>
+</section>
+
+<section id="app" class="hide">
+  <header>
+    <div class="logo">Campus<b>Fix</b></div>
+    <span class="who" id="who"></span><span class="av" id="av"></span>
+    <button class="btn" id="theme" aria-label="Toggle theme">&#9680;</button>
+    <button class="btn p hide" id="newBtn">Report an issue</button>
+    <button class="btn" id="out">Log out</button>
+  </header>
+  <main>
+    <div class="stats" id="stats"></div>
+    <div class="filters">
+      <input id="q" type="search" placeholder="Search title or description">
+      <select id="fPri"><option value="">Any priority</option></select>
+      <select id="fCat"><option value="">Any category</option></select>
+    </div>
+    <div class="list" id="list"></div>
+    <div class="pager"><button class="btn" id="prev">Previous</button><span id="pinfo"></span><button class="btn" id="next">Next</button></div>
+  </main>
+</section>
+
+<div id="layer"></div><div id="toasts"></div>
+
+<!-- Floating AI Assistant Button -->
+<button id="aiFab" class="ai-fab hide" aria-label="Open CampusFix AI Assistant">
+  <span class="ai-fab-icon">✨</span>
+  <span class="ai-fab-text">CampusFix AI</span>
+  <span class="ai-fab-badge"></span>
+</button>
+
+<!-- Floating AI Chat Window -->
+<div id="aiChatPanel" class="ai-chat-panel hide">
+  <div class="ai-chat-header">
+    <div class="ai-chat-header-info">
+      <div class="ai-avatar">🤖</div>
+      <div>
+        <div class="ai-title">CampusFix AI</div>
+        <div class="ai-status"><span class="ai-dot"></span> Online &bull; DB Connected</div>
+      </div>
+    </div>
+    <div class="ai-header-actions">
+      <button id="aiClearBtn" class="ai-icon-btn" title="Reset chat history">&#8635;</button>
+      <button id="aiCloseBtn" class="ai-icon-btn" title="Close chat">&#10005;</button>
+    </div>
+  </div>
+  
+  <div id="aiMessages" class="ai-messages"></div>
+
+  <div class="ai-suggestions" id="aiSuggestions">
+    <button class="ai-chip" data-q="How many unresolved issues are there?">⚠️ Unresolved count</button>
+    <button class="ai-chip" data-q="Give me an overview of issues">📊 System overview</button>
+    <button class="ai-chip" data-q="Show my reported issues">📋 My reported issues</button>
+    <button class="ai-chip" data-q="What are the recent issues?">🔍 Recent issues</button>
+    <button class="ai-chip" data-q="What are the details of issue #1?">🎯 Issue #1 info</button>
+  </div>
+
+  <form id="aiForm" class="ai-input-form">
+    <input id="aiInput" type="text" placeholder="Ask about campus issues, stats, or ID #..." autocomplete="off" maxlength="500">
+    <button type="submit" id="aiSendBtn" class="ai-send-btn" aria-label="Send message">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="22" y1="2" x2="11" y2="13"></line>
+        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+      </svg>
+    </button>
+  </form>
+</div>
+
+<!-- Classic scripts, loaded in order (no ES modules, so no MIME-type surprises) -->
+<script src="js/config.js?v=5"></script>
+<script src="js/ui.js?v=5"></script>
+<script src="js/api.js?v=5"></script>
+<script src="js/auth.js?v=5"></script>
+<script src="js/detail.js?v=5"></script>
+<script src="js/issues.js?v=5"></script>
+<script src="js/chatbot.js?v=5"></script>
+<script src="js/main.js?v=5"></script>
+</body>
+</html>
