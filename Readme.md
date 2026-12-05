@@ -91,5 +91,4 @@ Singleton (settings, engine), Facade (chat and issue services), Chain of Respons
 - Every change reaches `main` through a reviewed pull request
 
 ## AI tools
-
-State here which AI tools were used in this project and for which parts.
+OpenAI API and local ollama models
